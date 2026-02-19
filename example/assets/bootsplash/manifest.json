@@ -1,0 +1,13 @@
+{
+  "background": "#f5fcff",
+  "logo": {
+    "width": 100,
+    "height": 89
+  },
+  "darkBackground": "#00090a",
+  "brand": {
+    "bottom": 60,
+    "width": 80,
+    "height": 16
+  }
+}

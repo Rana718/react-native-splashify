@@ -1,0 +1,107 @@
+{
+  "name": "react-native-splashify",
+  "version": "7.0.2",
+  "license": "MIT",
+  "description": "Display a bootsplash on your app starts. Hide it when you want.",
+  "author": "Mathieu Acthernoene <zoontek@gmail.com>",
+  "homepage": "https://github.com/zoontek/react-native-splashify",
+  "main": "dist/commonjs/index.js",
+  "module": "dist/module/index.js",
+  "types": "dist/typescript/index.d.ts",
+  "files": [
+    "dist",
+    "android",
+    "ios",
+    "src",
+    "!android/build",
+    "!android/.cxx",
+    "!android/.gradle",
+    "!ios/build",
+    "!src/addon",
+    "RNBootSplash.podspec",
+    "app.plugin.js",
+    "cli.js",
+    "react-native.config.js"
+  ],
+  "bin": "./cli.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zoontek/react-native-bootsplash.git"
+  },
+  "keywords": [
+    "react-native-bootsplash",
+    "react-native",
+    "boot-splash",
+    "bootsplash",
+    "boot-screen",
+    "bootscreen",
+    "splash-screen",
+    "splashscreen",
+    "launch-screen",
+    "launchscreen"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "format": "prettier '**/*' -u -w",
+    "lint": "oxlint",
+    "typecheck": "tsc --noEmit",
+    "build": "bun clean && bob build && rm -rf dist/*/package.json",
+    "prepack": "prettier '**/*' -u -c && bun lint && bun typecheck && bun build && node ../obfuscator"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "dist",
+    "targets": [
+      "commonjs",
+      "module",
+      "typescript"
+    ]
+  },
+  "prettier": {
+    "plugins": [
+      "prettier-plugin-organize-imports"
+    ]
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "dependencies": {
+    "@expo/config-plugins": "*",
+    "commander": "^14.0.3",
+    "detect-indent": "^6.1.0",
+    "fast-glob": "^3.3.3",
+    "find-up": "^5.0.0",
+    "fs-extra": "^11.3.3",
+    "node-html-parser": "^7.0.2",
+    "picocolors": "^1.1.1",
+    "prettier": "^3.8.1",
+    "react-native-is-edge-to-edge": "^1.2.1",
+    "sharp": "^0.34.5",
+    "ts-dedent": "^2.2.0",
+    "xml-formatter": "^3.6.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^20.19.31",
+    "@types/react": "^19.2.0",
+    "@types/semver": "^7.7.1",
+    "oxlint": "^1.43.0",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "react": "19.2.0",
+    "react-native": "0.83.1",
+    "react-native-builder-bob": "^0.40.17",
+    "semver": "^7.7.3",
+    "typescript": "^5.9.3"
+  },
+  "codegenConfig": {
+    "name": "RNBootSplashSpec",
+    "type": "modules",
+    "jsSrcsDir": "./src/specs",
+    "android": {
+      "javaPackageName": "com.zoontek.rnbootsplash"
+    }
+  }
+}
